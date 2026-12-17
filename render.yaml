@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: shadowx-downloaderv2
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python app.py
+
+
+
+
+
+
+
