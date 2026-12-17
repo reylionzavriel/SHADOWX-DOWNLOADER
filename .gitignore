@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+get-pip.py
+yt-dlp
+*.zip
+tmp_extract/
+ytsearch_out.json
+cookie.txt
+cookies.txt
+youtube-cookies.txt
+.env

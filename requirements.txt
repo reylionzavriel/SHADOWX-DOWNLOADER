@@ -1,0 +1,5 @@
+flask
+Flask-CORS
+yt-dlp
+curl_cffi
+requests
