@@ -1,0 +1,2070 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🚀 SHADOWX-DOWNLOADER | Premium Multi-Platform Social Downloader</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Galaxy Background Animation */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', 'Segoe UI', 'Arial', sans-serif;
+            background: #000;
+            color: #fff;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+        
+        h1, h2, h3, .tab, .btn, .platform-count, .developer-footer {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+        
+        .galaxy-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(120, 119, 198, 0.25), transparent 400px),
+                radial-gradient(circle at 80% 20%, rgba(255, 119, 198, 0.15), transparent 300px),
+                radial-gradient(circle at 40% 80%, rgba(100, 149, 237, 0.2), transparent 350px),
+                radial-gradient(ellipse at center, #050515 0%, #000000 100%);
+        }
+        
+        .stars {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+        }
+        
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle var(--duration) infinite ease-in-out;
+            will-change: transform, opacity;
+            transform: translate3d(0, 0, 0);
+        }
+        
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; transform: scale3d(1, 1, 1); }
+            50% { opacity: 1; transform: scale3d(1.2, 1.2, 1); }
+        }
+        
+        .nebula {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 30% 40%, rgba(76, 201, 240, 0.08), transparent 500px),
+                radial-gradient(circle at 70% 60%, rgba(247, 37, 133, 0.06), transparent 400px);
+            animation: float 20s infinite alternate ease-in-out;
+            will-change: transform, opacity;
+            transform: translate3d(0, 0, 0);
+        }
+        
+        @keyframes float {
+            0% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.5; }
+            100% { transform: translate3d(-15px, 8px, 0) scale(1.03); opacity: 0.8; }
+        }
+        
+        .comet {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, white);
+            border-radius: 50%;
+            filter: blur(1px);
+            animation: cometFly 10s linear infinite;
+            will-change: transform;
+            transform: translate3d(0, 0, 0);
+        }
+        
+        @keyframes cometFly {
+            0% {
+                transform: translate(-100px, -100px);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translate(calc(100vw + 100px), calc(100vh + 100px));
+                opacity: 0;
+            }
+        }
+        
+        /* Main Container */
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        /* Header */
+        header {
+            text-align: center;
+            padding: 40px 20px;
+            background: rgba(15, 15, 35, 0.85);
+            backdrop-filter: blur(15px);
+            border-radius: 25px;
+            margin-bottom: 30px;
+            border: 1px solid rgba(100, 100, 255, 0.3);
+            box-shadow: 
+                0 15px 35px rgba(0, 0, 0, 0.4),
+                0 0 60px rgba(100, 100, 255, 0.15),
+                inset 0 0 20px rgba(255, 255, 255, 0.05);
+        }
+        
+        h1 {
+            font-size: clamp(1.8rem, 5.5vw, 3.2rem);
+            margin-bottom: 15px;
+            background: linear-gradient(45deg, #fff, #a0e7ff, #ffa0f7, #4cc9f0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 30px rgba(76, 201, 240, 0.3);
+            animation: titleGlow 2s ease-in-out infinite alternate;
+            white-space: normal;
+            word-break: break-word;
+            line-height: 1.2;
+        }
+        
+        @keyframes titleGlow {
+            from { text-shadow: 0 0 20px rgba(76, 201, 240, 0.3); }
+            to { text-shadow: 0 0 40px rgba(76, 201, 240, 0.5), 0 0 60px rgba(76, 201, 240, 0.2); }
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            color: #a0e7ff;
+            text-shadow: 0 0 10px rgba(160, 231, 255, 0.3);
+        }
+        
+        .platform-count {
+            display: inline-block;
+            background: linear-gradient(135deg, #4cc9f0, #4361ee);
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            margin-top: 10px;
+            box-shadow: 0 0 20px rgba(76, 201, 240, 0.5);
+        }
+        
+        /* Form Styles */
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 12px;
+            color: #4cc9f0;
+            font-weight: 600;
+            font-size: 1.1rem;
+            text-shadow: 0 0 5px rgba(76, 201, 240, 0.3);
+        }
+        
+        input[type="text"], select {
+            width: 100%;
+            padding: 16px 20px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 2px solid rgba(100, 100, 255, 0.4);
+            border-radius: 12px;
+            color: white;
+            font-size: 16px;
+            transition: all 0.3s;
+            backdrop-filter: blur(5px);
+        }
+        
+        input[type="text"]:focus, select:focus {
+            border-color: #4cc9f0;
+            box-shadow: 
+                0 0 25px rgba(76, 201, 240, 0.6),
+                inset 0 0 10px rgba(76, 201, 240, 0.1);
+            outline: none;
+            background: rgba(255, 255, 255, 0.12);
+            transform: translateY(-2px);
+        }
+        
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            padding: 18px 35px;
+            background: linear-gradient(135deg, #4361ee, #3a0ca3);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin: 12px 5px;
+            width: 100%;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(67, 97, 238, 0.4);
+        }
+        
+        .btn:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 
+                0 15px 35px rgba(67, 97, 238, 0.6),
+                0 0 40px rgba(67, 97, 238, 0.3);
+            background: linear-gradient(135deg, #3a0ca3, #4361ee);
+        }
+        
+        .btn:active {
+            transform: translateY(-2px);
+        }
+        
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: 0.5s;
+        }
+        
+        .btn:hover::before {
+            left: 100%;
+        }
+        
+        .btn-success {
+            background: linear-gradient(135deg, #4cc9f0, #0099cc);
+            box-shadow: 0 10px 25px rgba(76, 201, 240, 0.4);
+        }
+        
+        .btn-warning {
+            background: linear-gradient(135deg, #ff9e00, #ff6b00);
+            box-shadow: 0 10px 25px rgba(255, 158, 0, 0.4);
+        }
+        
+        .btn-danger {
+            background: linear-gradient(135deg, #f72585, #b5179e);
+            box-shadow: 0 10px 25px rgba(247, 37, 133, 0.4);
+        }
+        
+        .btn-purple {
+            background: linear-gradient(135deg, #9d4edd, #7b2cbf);
+            box-shadow: 0 10px 25px rgba(157, 78, 221, 0.4);
+        }
+        
+        /* Platform Tags */
+        .platforms {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            justify-content: center;
+            margin-top: 35px;
+        }
+        
+        .platform-tag {
+            background: rgba(67, 97, 238, 0.25);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 25px;
+            border: 2px solid rgba(255, 255, 255, 0.15);
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+            box-shadow: 0 5px 15px rgba(67, 97, 238, 0.3);
+        }
+        
+        .platform-tag:hover {
+            background: rgba(67, 97, 238, 0.4);
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 
+                0 8px 20px rgba(67, 97, 238, 0.5),
+                0 0 30px rgba(67, 97, 238, 0.2);
+            border-color: rgba(255, 255, 255, 0.3);
+        }
+        
+        /* Result Display */
+        .result-box {
+            background: rgba(30, 30, 60, 0.9);
+            border-radius: 20px;
+            padding: 30px;
+            margin-top: 35px;
+            border: 1px solid rgba(100, 100, 255, 0.3);
+            display: none;
+            backdrop-filter: blur(10px);
+            box-shadow: 
+                0 15px 35px rgba(0, 0, 0, 0.3),
+                inset 0 0 20px rgba(255, 255, 255, 0.05);
+        }
+        
+        .result-box.show {
+            display: block;
+            animation: slideUp 0.6s ease-out;
+        }
+        
+        @keyframes slideUp {
+            from { 
+                opacity: 0; 
+                transform: translateY(30px) scale(0.95); 
+            }
+            to { 
+                opacity: 1; 
+                transform: translateY(0) scale(1); 
+            }
+        }
+        
+        .thumbnail {
+            max-width: 100%;
+            max-height: 250px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+            border: 3px solid rgba(76, 201, 240, 0.4);
+            box-shadow: 
+                0 0 30px rgba(76, 201, 240, 0.4),
+                inset 0 0 15px rgba(76, 201, 240, 0.1);
+            transition: all 0.3s;
+        }
+        
+        .thumbnail:hover {
+            transform: scale(1.02);
+            box-shadow: 
+                0 0 40px rgba(76, 201, 240, 0.6),
+                inset 0 0 20px rgba(76, 201, 240, 0.2);
+        }
+        
+        .info-item {
+            margin-bottom: 18px;
+            padding-bottom: 18px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .info-label {
+            color: #4cc9f0;
+            font-weight: 600;
+            margin-right: 10px;
+            text-shadow: 0 0 5px rgba(76, 201, 240, 0.3);
+        }
+        
+        /* Quality Selection Section on Download */
+        .quality-section-wrapper {
+            margin-top: 25px;
+            margin-bottom: 25px;
+            background: rgba(18, 18, 42, 0.75);
+            border-radius: 16px;
+            padding: 20px;
+            border: 1px solid rgba(100, 100, 255, 0.25);
+            backdrop-filter: blur(10px);
+        }
+        
+        .quality-section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 14px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        
+        .quality-section-title {
+            color: #4cc9f0;
+            font-weight: 700;
+            font-size: 1.05rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin: 0;
+            text-shadow: 0 0 8px rgba(76, 201, 240, 0.3);
+        }
+        
+        .quality-current-pill {
+            background: rgba(76, 201, 240, 0.15);
+            color: #4cc9f0;
+            border: 1px solid rgba(76, 201, 240, 0.4);
+            padding: 4px 14px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .quality-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+            gap: 12px;
+        }
+        
+        .quality-card {
+            background: rgba(15, 15, 35, 0.75);
+            border: 2px solid rgba(100, 100, 255, 0.25);
+            border-radius: 12px;
+            padding: 12px 14px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+            position: relative;
+            user-select: none;
+        }
+        
+        .quality-card:hover {
+            background: rgba(35, 35, 75, 0.85);
+            border-color: rgba(76, 201, 240, 0.6);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 18px rgba(76, 201, 240, 0.2);
+        }
+        
+        .quality-card.selected {
+            background: rgba(67, 97, 238, 0.28);
+            border-color: #4cc9f0;
+            box-shadow: 0 0 20px rgba(76, 201, 240, 0.35), inset 0 0 12px rgba(76, 201, 240, 0.15);
+            transform: translateY(-2px);
+        }
+        
+        .quality-card-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 0;
+        }
+        
+        .quality-radio {
+            width: 18px;
+            height: 18px;
+            min-width: 18px;
+            border-radius: 50%;
+            border: 2px solid rgba(160, 231, 255, 0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        }
+        
+        .quality-card.selected .quality-radio {
+            border-color: #4cc9f0;
+            background: #4cc9f0;
+            box-shadow: 0 0 8px #4cc9f0;
+        }
+        
+        .quality-card.selected .quality-radio::after {
+            content: '';
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #0f1026;
+        }
+        
+        .quality-details {
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+        }
+        
+        .quality-label {
+            font-weight: 700;
+            font-size: 0.95rem;
+            color: #ffffff;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        
+        .quality-sublabel {
+            font-size: 0.75rem;
+            color: #a0e7ff;
+            opacity: 0.8;
+        }
+        
+        .quality-size-badge {
+            background: rgba(76, 201, 240, 0.15);
+            color: #a0e7ff;
+            border: 1px solid rgba(76, 201, 240, 0.35);
+            padding: 4px 9px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            white-space: nowrap;
+            letter-spacing: 0.3px;
+        }
+        
+        .quality-card.selected .quality-size-badge {
+            background: linear-gradient(135deg, #4cc9f0, #4361ee);
+            color: #ffffff;
+            border-color: transparent;
+            box-shadow: 0 2px 10px rgba(76, 201, 240, 0.4);
+        }
+
+        .download-progress-box {
+            display: none;
+            margin-top: 20px;
+            background: rgba(15, 15, 35, 0.85);
+            padding: 20px;
+            border-radius: 15px;
+            border: 1px solid rgba(76, 201, 240, 0.35);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+        }
+        
+        /* Alert */
+        .alert {
+            padding: 18px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            display: none;
+            animation: fadeIn 0.5s;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .alert-success {
+            background: rgba(76, 201, 240, 0.15);
+            color: #4cc9f0;
+            border-color: rgba(76, 201, 240, 0.3);
+            box-shadow: 0 5px 20px rgba(76, 201, 240, 0.2);
+        }
+        
+        .alert-error {
+            background: rgba(247, 37, 133, 0.15);
+            color: #f72585;
+            border-color: rgba(247, 37, 133, 0.3);
+            box-shadow: 0 5px 20px rgba(247, 37, 133, 0.2);
+        }
+        
+        .alert-info {
+            background: rgba(255, 193, 7, 0.15);
+            color: #ffc107;
+            border-color: rgba(255, 193, 7, 0.3);
+            box-shadow: 0 5px 20px rgba(255, 193, 7, 0.2);
+        }
+        
+        /* Loading */
+        .loading {
+            text-align: center;
+            margin: 40px 0;
+            display: none;
+        }
+        
+        .spinner {
+            border: 6px solid rgba(255, 255, 255, 0.1);
+            border-left-color: #4cc9f0;
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+            box-shadow: 0 0 30px rgba(76, 201, 240, 0.5);
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        /* API Section */
+        .api-section {
+            background: rgba(20, 20, 40, 0.9);
+            border-radius: 20px;
+            padding: 30px;
+            margin-top: 40px;
+            border: 1px solid rgba(100, 100, 255, 0.3);
+            backdrop-filter: blur(10px);
+        }
+        
+        .api-endpoint {
+            background: rgba(0, 0, 0, 0.4);
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+            border-left: 4px solid #4cc9f0;
+        }
+        
+        .api-method {
+            display: inline-block;
+            padding: 5px 12px;
+            background: #4cc9f0;
+            color: white;
+            border-radius: 5px;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+        
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 40px;
+            margin-top: 60px;
+            color: #a0e7ff;
+            border-top: 1px solid rgba(100, 100, 255, 0.3);
+            backdrop-filter: blur(5px);
+        }
+        
+        .developer-footer {
+            margin-top: 15px;
+            font-weight: bold;
+            color: #4cc9f0;
+            font-size: 1.1rem;
+            text-shadow: 0 0 15px rgba(76, 201, 240, 0.5);
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: clamp(1.4rem, 6.5vw, 2.2rem);
+            }
+            
+            .container {
+                padding: 15px;
+            }
+            
+            .platforms {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .platform-tag {
+                width: 100%;
+                text-align: center;
+            }
+            
+            .btn {
+                padding: 16px 25px;
+                font-size: 16px;
+            }
+        }
+        
+        /* Example URLs */
+        .example-urls {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+            font-size: 0.9rem;
+        }
+        
+        /* Tabs */
+        .tabs {
+            display: flex;
+            gap: 5px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .tab {
+            flex: 1;
+            min-width: 120px;
+            padding: 15px;
+            background: rgba(30, 30, 60, 0.5);
+            border: none;
+            color: #a0e7ff;
+            border-radius: 10px 10px 0 0;
+            cursor: pointer;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+        
+        .tab:hover {
+            background: rgba(40, 40, 80, 0.7);
+        }
+        
+        .tab.active {
+            background: rgba(50, 50, 100, 0.9);
+            color: white;
+            border-bottom: 3px solid #4cc9f0;
+        }
+        
+        .tab-content {
+            display: none;
+            padding: 25px;
+            background: rgba(20, 20, 40, 0.7);
+            border-radius: 0 0 15px 15px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .tab-content.active {
+            display: block;
+            animation: fadeInUp 0.5s;
+        }
+        
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Collapsible details and parameter tables styling */
+        details {
+            background: rgba(0, 0, 0, 0.4);
+            border-radius: 10px;
+            padding: 12px 18px;
+            margin-top: 15px;
+            border: 1px solid rgba(100, 100, 255, 0.25);
+            transition: all 0.3s;
+        }
+        details[open] {
+            border-color: rgba(76, 201, 240, 0.45);
+            box-shadow: 0 0 20px rgba(76, 201, 240, 0.15);
+        }
+        summary {
+            color: #4cc9f0;
+            font-weight: 600;
+            cursor: pointer;
+            outline: none;
+            user-select: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        summary:hover {
+            color: #ffa0f7;
+        }
+        .param-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            font-size: 0.9rem;
+            background: rgba(0, 0, 0, 0.25);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        .param-table th, .param-table td {
+            text-align: left;
+            padding: 12px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .param-table th {
+            background: rgba(100, 100, 255, 0.15);
+            color: #4cc9f0;
+            font-weight: 600;
+        }
+        .param-badge {
+            background: rgba(247, 37, 133, 0.2);
+            color: #f72585;
+            padding: 3px 8px;
+            border-radius: 6px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
+            font-weight: bold;
+            border: 1px solid rgba(247, 37, 133, 0.3);
+        }
+        .param-badge.optional {
+            background: rgba(76, 201, 240, 0.2);
+            color: #4cc9f0;
+            border-color: rgba(76, 201, 240, 0.3);
+        }
+
+        /* Responsive Table */
+        .table-responsive {
+            width: 100%;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            margin: 15px 0;
+            border-radius: 8px;
+            background: rgba(0, 0, 0, 0.25);
+            border: 1px solid rgba(100, 100, 255, 0.2);
+        }
+        .table-responsive .param-table {
+            margin: 0;
+            min-width: 550px;
+        }
+
+        /* Device view controls */
+        .device-selector {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+            background: rgba(15, 15, 35, 0.7);
+            padding: 10px 20px;
+            border-radius: 50px;
+            border: 1px solid rgba(100, 100, 255, 0.3);
+            backdrop-filter: blur(10px);
+            max-width: fit-content;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .device-btn {
+            background: none;
+            border: none;
+            color: #a0e7ff;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 500;
+        }
+        
+        .device-btn.active {
+            background: linear-gradient(135deg, #4cc9f0, #4361ee);
+            color: white;
+            box-shadow: 0 0 15px rgba(76, 201, 240, 0.4);
+            font-weight: bold;
+        }
+        
+        /* Android Specific Styling overrides when active */
+        body.device-android-mode {
+            background: #0d0e15;
+        }
+        
+        body.device-android-mode .container {
+            max-width: 480px;
+            padding: 15px;
+            background: #12131a;
+            border-radius: 35px;
+            border: 8px solid #252836;
+            margin-top: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.8), 0 0 40px rgba(76, 201, 240, 0.2);
+            position: relative;
+        }
+        
+        /* Simulated Android status bar inside mockup */
+        .android-mockup-header {
+            display: none;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 25px;
+            background: #1c1d26;
+            border-radius: 25px 25px 0 0;
+            color: #a0e7ff;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.8rem;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            margin: -15px -15px 20px -15px;
+        }
+        
+        body.device-android-mode .android-mockup-header {
+            display: flex;
+        }
+
+        .android-time {
+            font-weight: bold;
+        }
+        .android-icons {
+            display: flex;
+            gap: 8px;
+        }
+        
+        /* Android View tweaks */
+        body.device-android-mode h1 {
+            font-size: 1.8rem;
+            margin-top: 10px;
+        }
+        body.device-android-mode .subtitle {
+            font-size: 0.95rem;
+        }
+        body.device-android-mode header {
+            padding: 20px 15px;
+            background: none;
+            border: none;
+            box-shadow: none;
+            margin-bottom: 15px;
+        }
+        body.device-android-mode .tab {
+            padding: 12px 10px;
+            font-size: 14px;
+        }
+        body.device-android-mode .btn {
+            padding: 14px 20px;
+            font-size: 16px;
+            border-radius: 25px; /* Pill shape for Material Design 3 */
+        }
+        body.device-android-mode input[type="text"], body.device-android-mode select {
+            padding: 14px 15px;
+            font-size: 15px;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.05);
+        }
+        
+        /* Responsive scaling on true mobile - don't frame the frame */
+        @media (max-width: 500px) {
+            body.device-android-mode .container {
+                max-width: 100%;
+                border: none;
+                border-radius: 0;
+                margin: 0;
+                box-shadow: none;
+                background: transparent;
+            }
+            body.device-android-mode .android-mockup-header {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="galaxy-bg" id="galaxyBg">
+        <div class="stars"></div>
+        <div class="nebula"></div>
+    </div>
+    
+    <div class="container">
+        <!-- Simulated Android Status Bar -->
+        <div class="android-mockup-header">
+            <span class="android-time" id="androidTime">12:00</span>
+            <div class="android-icons">
+                <i class="fas fa-signal"></i>
+                <i class="fas fa-wifi"></i>
+                <i class="fas fa-battery-three-quarters"></i>
+            </div>
+        </div>
+        <header>
+            <h1><i class="fas fa-rocket"></i> SHADOWX-DOWNLOADER</h1>
+            <p class="subtitle">Download videos from 30+ social media platforms instantly</p>
+            <p class="subtitle">Unlimited Size • High Quality • No Watermarks</p>
+            <span class="platform-count"><i class="fas fa-globe"></i> 30+ Platforms Supported</span>
+        </header>
+        
+        <div class="tabs">
+            <button class="tab active" data-tab="download">📥 Download</button>
+            <button class="tab" data-tab="api">🔧 API</button>
+            <button class="tab" data-tab="examples">📋 Examples</button>
+        </div>
+        
+        <!-- Download Tab -->
+        <div class="tab-content active" id="download-tab">
+            <div class="alert" id="alert"></div>
+            
+            <div class="form-group">
+                <label for="videoUrl"><i class="fas fa-link"></i> Video URL</label>
+                <div class="input-wrapper" style="position: relative; width: 100%;">
+                    <input type="text" id="videoUrl" placeholder="Paste any video URL here..." style="padding-right: 120px;">
+                    <button id="pasteBtn" class="paste-btn" type="button" style="position: absolute; right: 50px; top: 50%; transform: translateY(-50%); background: rgba(76, 201, 240, 0.15); border: 1px solid rgba(76, 201, 240, 0.4); color: #4cc9f0; padding: 6px 12px; border-radius: 8px; font-size: 0.85rem; cursor: pointer; transition: all 0.2s; z-index: 5; display: flex; align-items: center; gap: 5px;" onmouseover="this.style.background='rgba(76, 201, 240, 0.35)'; this.style.color='#fff';" onmouseout="this.style.background='rgba(76, 201, 240, 0.15)'; this.style.color='#4cc9f0';">
+                        <i class="fas fa-paste"></i> Paste
+                    </button>
+                    <button id="clearInputBtn" type="button" style="display: none; position: absolute; right: 15px; top: 50%; transform: translateY(-50%); background: none; border: none; color: rgba(255, 255, 255, 0.5); font-size: 1.3rem; cursor: pointer; transition: all 0.2s; padding: 5px; line-height: 1; z-index: 5;" onmouseover="this.style.color='#f72585'; this.style.transform='translateY(-50%) scale(1.15)';" onmouseout="this.style.color='rgba(255, 255, 255, 0.5)'; this.style.transform='translateY(-50%) scale(1)';">
+                        <i class="fas fa-times-circle"></i>
+                    </button>
+                </div>
+                <small style="color: #a0e7ff; display: block; margin-top: 8px;">
+                    Supports: YouTube, TikTok, Instagram, Facebook, Twitter/X, Reddit, Vimeo, Dailymotion, Pinterest, Twitch, LinkedIn, Snapchat, Likee, ShareChat, Moj, Roposo, Chingari, Mitron, MxTakaTak, Triller, Kwai, Threads, Telegram, Discord, Rumble, BitChute, Odysee, LBRY, Kick, Trovo
+                </small>
+            </div>
+            
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 25px;">
+                <div class="form-group">
+                    <label for="quality"><i class="fas fa-hd"></i> Quality</label>
+                    <select id="quality">
+                        <option value="best">✨ Best Quality</option>
+                        <option value="720">🎬 720p HD</option>
+                        <option value="480">📱 480p</option>
+                        <option value="360">⚡ 360p</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="format"><i class="fas fa-file"></i> Format</label>
+                    <select id="format">
+                        <option value="video">🎥 Video (MP4)</option>
+                        <option value="audio">🎵 Audio Only</option>
+                    </select>
+                </div>
+            </div>
+            
+            <button class="btn" id="getInfoBtn">
+                <i class="fas fa-search"></i> Get Video Info
+            </button>
+            
+            <div class="loading" id="loading">
+                <div class="spinner"></div>
+                <p>🌌 Processing your request...</p>
+            </div>
+            
+            <div class="result-box" id="resultBox">
+                <div id="videoInfo"></div>
+                
+                <!-- Quality Selection with Size Option -->
+                <div class="quality-section-wrapper" id="qualitySectionWrapper">
+                    <div class="quality-section-header">
+                        <h4 class="quality-section-title">
+                            <i class="fas fa-sliders-h"></i> Select Quality & Size:
+                        </h4>
+                        <div class="quality-current-pill" id="selectedQualityBadge">
+                            <i class="fas fa-check-circle"></i> Best Quality
+                        </div>
+                    </div>
+                    <div class="quality-grid" id="qualityGrid">
+                        <!-- Populated dynamically with available qualities and sizes -->
+                    </div>
+                </div>
+
+                <button class="btn btn-success" id="downloadBtn">
+                    <i class="fas fa-download"></i> <span id="downloadBtnText">Download Now</span>
+                </button>
+                
+                <!-- Real-time Download Progress Tracking -->
+                <div class="download-progress-box" id="downloadProgressBox">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                        <span id="progressStateText" style="color: #4cc9f0; font-weight: 600; font-size: 0.95rem; display: flex; align-items: center; gap: 8px;">
+                            <i class="fas fa-circle-notch fa-spin"></i> <span>Initializing download...</span>
+                        </span>
+                        <span id="progressPercent" style="color: #ffa0f7; font-weight: 800; font-size: 1.15rem; font-family: monospace;">0%</span>
+                    </div>
+                    <div style="width: 100%; height: 10px; background: rgba(255, 255, 255, 0.1); border-radius: 10px; overflow: hidden; position: relative;">
+                        <div id="progressBar" style="width: 0%; height: 100%; background: linear-gradient(90deg, #4cc9f0, #4361ee, #f72585); border-radius: 10px; transition: width 0.3s ease; box-shadow: 0 0 15px rgba(76, 201, 240, 0.7);"></div>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; margin-top: 10px; font-size: 0.85rem; color: #a0e7ff;">
+                        <span id="progressSpeedText"><i class="fas fa-tachometer-alt"></i> Speed: --</span>
+                        <span id="progressEtaText"><i class="fas fa-stopwatch"></i> ETA: --</span>
+                    </div>
+                </div>
+
+                <div class="loading" id="downloadLoading" style="display: none; margin-top: 15px; text-align: center;">
+                    <div class="spinner" style="width: 35px; height: 35px; border-width: 4px; margin: 0 auto 10px;"></div>
+                    <p style="color: #4cc9f0; font-weight: bold;">⚡ Processing your request...</p>
+                </div>
+            </div>
+            
+            <div class="platforms">
+                <div class="platform-tag" data-url="https://www.youtube.com/watch?v=dQw4w9WgXcQ">
+                    <i class="fab fa-youtube"></i> YouTube
+                </div>
+                <div class="platform-tag" data-url="https://www.tiktok.com/@example/video/123456789">
+                    <i class="fab fa-tiktok"></i> TikTok
+                </div>
+                <div class="platform-tag" data-url="https://www.instagram.com/p/ABC123/">
+                    <i class="fab fa-instagram"></i> Instagram
+                </div>
+                <div class="platform-tag" data-url="https://www.facebook.com/watch/?v=123456789">
+                    <i class="fab fa-facebook"></i> Facebook
+                </div>
+                <div class="platform-tag" data-url="https://twitter.com/example/status/123456789">
+                    <i class="fab fa-twitter"></i> Twitter/X
+                </div>
+                <div class="platform-tag" data-url="https://www.pinterest.com/pin/123456789">
+                    <i class="fab fa-pinterest"></i> Pinterest
+                </div>
+                <div class="platform-tag" data-url="https://www.twitch.tv/clip/Example">
+                    <i class="fab fa-twitch"></i> Twitch
+                </div>
+            </div>
+        </div>
+        
+        <!-- API Tab -->
+        <div class="tab-content" id="api-tab">
+            <div class="api-section">
+                <h2 style="color: #4cc9f0; margin-bottom: 25px;">
+                    <i class="fas fa-code"></i> API Documentation
+                </h2>
+                
+                <p style="color: #a0e7ff; margin-bottom: 30px; font-size: 1.1rem; display: flex; align-items: center; gap: 10px;">
+                    <span><i class="fas fa-key"></i> API Key:</span> <code style="background: rgba(255,255,255,0.1); padding: 8px 15px; border-radius: 8px; font-size: 1.1rem; color: #ffa0f7; font-weight: bold; border: 1px solid rgba(255, 160, 247, 0.3);">shadowx</code>
+                </p>
+                
+                <!-- DL Endpoint -->
+                <div class="api-endpoint" style="margin-bottom: 30px;">
+                    <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;">
+                        <div>
+                            <span class="api-method" style="background: linear-gradient(135deg, #4cc9f0, #4361ee);">GET</span>
+                            <strong style="color: #4cc9f0; font-size: 1.25rem; font-family: 'Space Grotesk', sans-serif;">/dl</strong>
+                        </div>
+                    </div>
+                    
+                    <div style="margin-top: 15px; display: flex; flex-direction: column; gap: 8px;">
+                        <span style="color: #4cc9f0; font-weight: bold;"><i class="fas fa-link"></i> Supported URL Schemas:</span>
+                        <div style="background: rgba(0,0,0,0.4); padding: 12px 18px; border-radius: 8px; border: 1px solid rgba(100,100,255,0.2); font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; line-height: 1.6; color: #a0e7ff;">
+                            🟢 <code style="color: #ffa0f7;">/dl?url=&quality=&type=&key=</code> (Full control download)<br>
+                            🟢 <code style="color: #ffa0f7;">/dl?url=&key=</code> (Default video download)<br>
+                            🟢 <code style="color: #ffa0f7;">/dl?url=&type=&key=</code> (If type is video, downloads video; if type is audio, downloads audio)<br>
+                            🟢 <code style="color: #ffa0f7;">/dl?url=&quality=&key=</code> (Specify video quality)<br>
+                            🟢 <code style="color: #ffa0f7;">/dl?videoinfo=url</code> (Direct video info metadata - no key required!)
+                        </div>
+                    </div>
+                    
+                    <p style="color: #fff; margin-top: 15px; line-height: 1.6;">
+                        Download media files or retrieve high quality audio/video streams instantly from any of the 30+ supported social media platforms.
+                    </p>
+                    
+                    <h4 style="color: #4cc9f0; margin: 20px 0 10px 0; font-size: 1rem;"><i class="fas fa-list-ul"></i> Query Parameters</h4>
+                    <div class="table-responsive">
+                        <table class="param-table">
+                            <thead>
+                                <tr>
+                                    <th>Parameter</th>
+                                    <th>Type</th>
+                                    <th>Required</th>
+                                    <th>Description</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><code>url</code></td>
+                                    <td>String</td>
+                                    <td><span class="param-badge">Conditional</span></td>
+                                    <td>The target social media link to download. Required unless querying metadata via <code>videoinfo</code>. Must be URL encoded.</td>
+                                </tr>
+                                <tr>
+                                    <td><code>videoinfo</code></td>
+                                    <td>String</td>
+                                    <td><span class="param-badge">Conditional</span></td>
+                                    <td>Retrieve video metadata directly without downloading (e.g. <code>/dl?videoinfo=URL</code>). Bypasses API key requirements!</td>
+                                </tr>
+                                <tr>
+                                    <td><code>key</code></td>
+                                    <td>String</td>
+                                    <td><span class="param-badge">Required</span></td>
+                                    <td>Your authorization token. Use <code style="color: #ffa0f7;">shadowx</code>. (Bypassed if <code>videoinfo</code> is used).</td>
+                                </tr>
+                                <tr>
+                                    <td><code>type</code></td>
+                                    <td>String</td>
+                                    <td><span class="param-badge optional">Optional</span></td>
+                                    <td>Specific format type: <code style="color: #a0e7ff;">video</code> (default) or <code style="color: #a0e7ff;">audio</code> (direct MP3 extract).</td>
+                                </tr>
+                                <tr>
+                                    <td><code>quality</code></td>
+                                    <td>String</td>
+                                    <td><span class="param-badge optional">Optional</span></td>
+                                    <td>Desired resolution quality: <code style="color: #a0e7ff;">best</code> (default), <code style="color: #a0e7ff;">720</code>, <code style="color: #a0e7ff;">480</code>, or <code style="color: #a0e7ff;">360</code>.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <details>
+                        <summary><i class="far fa-check-circle"></i> View Response Example (Success - 200 OK)</summary>
+                        <pre style="color: #a2e8dd; overflow-x: auto; background: rgba(0,0,0,0.5); padding: 15px; border-radius: 8px; margin-top: 12px; font-size: 0.85rem; line-height: 1.5; border: 1px dashed rgba(76,201,240,0.3); font-family: 'JetBrains Mono', monospace;">
+{
+  "Author": "Mueid Mursalin Rifat",
+  "Status": "Success",
+  "success": true,
+  "Download url": "https://shadowx-downloader.vercel.app/download_file/yt_dQw4w9WgXcQ.mp4?name=Never%20Gonna%20Give%20You%20Up.mp4",
+  "download_url": "https://shadowx-downloader.vercel.app/download_file/yt_dQw4w9WgXcQ.mp4?name=Never%20Gonna%20Give%20You%20Up.mp4",
+  "platform": "youtube",
+  "title": "Rick Astley - Never Gonna Give You Up (Official Music Video)",
+  "uploader": "Rick Astley",
+  "duration": "212",
+  "views": "123456789",
+  "view_count": "123456789",
+  "contact_developer": "If showing any problem contact dev: https://www.facebook.com/mueid.mursalin.rifat1",
+  "if showing any problem contract dev": "https://www.facebook.com/mueid.mursalin.rifat1",
+  "download": {
+    "url": "/download_file/yt_dQw4w9WgXcQ.mp4?name=Never%20Gonna%20Give%20You%20Up.mp4",
+    "filename": "Never Gonna Give You Up.mp4",
+    "filesize_bytes": 10485760,
+    "filesize_mb": 10.0,
+    "platform": "youtube",
+    "download_time": "1.24s"
+  }
+}</pre>
+                    </details>
+                    
+                    <details style="margin-top: 10px;">
+                        <summary style="color: #f72585;"><i class="far fa-times-circle"></i> View Response Example (Error)</summary>
+                        <pre style="color: #ffa8be; overflow-x: auto; background: rgba(0,0,0,0.5); padding: 15px; border-radius: 8px; margin-top: 12px; font-size: 0.85rem; line-height: 1.5; border: 1px dashed rgba(247,37,133,0.3); font-family: 'JetBrains Mono', monospace;">
+{
+  "Author": "Mueid Mursalin Rifat",
+  "Status": false,
+  "success": false,
+  "error": "Unsupported platform or invalid URL link",
+  "contact_developer": "If showing any problem contact dev: https://www.facebook.com/mueid.mursalin.rifat1",
+  "if showing any problem contract dev": "https://www.facebook.com/mueid.mursalin.rifat1"
+}</pre>
+                    </details>
+                </div>
+
+                <!-- Getinfo Endpoint -->
+                <div class="api-endpoint" style="margin-bottom: 30px;">
+                    <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;">
+                        <div>
+                            <span class="api-method" style="background: linear-gradient(135deg, #4cc9f0, #4361ee);">GET</span>
+                            <strong style="color: #4cc9f0; font-size: 1.25rem; font-family: 'Space Grotesk', sans-serif;">/getinfo</strong>
+                        </div>
+                        <code style="background: rgba(0,0,0,0.3); padding: 6px 12px; border-radius: 6px; font-size: 0.85rem; color: #a0e7ff; border: 1px solid rgba(100,100,255,0.2);">/getinfo?url=URL&key=shadowx</code>
+                    </div>
+                    
+                    <p style="color: #fff; margin-top: 15px; line-height: 1.6;">
+                        Query rich metadata details, duration, view counts, uploader, title, and video thumbnail image without performing a full media file download.
+                    </p>
+                    
+                    <h4 style="color: #4cc9f0; margin: 20px 0 10px 0; font-size: 1rem;"><i class="fas fa-list-ul"></i> Query Parameters</h4>
+                    <div class="table-responsive">
+                        <table class="param-table">
+                            <thead>
+                                <tr>
+                                    <th>Parameter</th>
+                                    <th>Type</th>
+                                    <th>Required</th>
+                                    <th>Description</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><code>url</code></td>
+                                    <td>String</td>
+                                    <td><span class="param-badge">Required</span></td>
+                                    <td>The target social media link to query. Must be URL encoded.</td>
+                                </tr>
+                                <tr>
+                                    <td><code>key</code></td>
+                                    <td>String</td>
+                                    <td><span class="param-badge">Required</span></td>
+                                    <td>Your authorization token. Use <code style="color: #ffa0f7;">shadowx</code>.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <details>
+                        <summary><i class="far fa-check-circle"></i> View Response Example (Success - 200 OK)</summary>
+                        <pre style="color: #a2e8dd; overflow-x: auto; background: rgba(0,0,0,0.5); padding: 15px; border-radius: 8px; margin-top: 12px; font-size: 0.85rem; line-height: 1.5; border: 1px dashed rgba(76,201,240,0.3); font-family: 'JetBrains Mono', monospace;">
+{
+  "Author": "Mueid Mursalin Rifat",
+  "Status": "Success",
+  "success": true,
+  "platform": "youtube",
+  "title": "Rick Astley - Never Gonna Give You Up (Official Music Video)",
+  "uploader": "Rick Astley",
+  "duration": "212",
+  "views": "123456789",
+  "view_count": "123456789",
+  "thumbnail": "https://i.ytimg.com/vi/dQw4w9WgXcQ/maxresdefault.jpg",
+  "contact_developer": "If showing any problem contact dev: https://www.facebook.com/mueid.mursalin.rifat1",
+  "if showing any problem contract dev": "https://www.facebook.com/mueid.mursalin.rifat1"
+}</pre>
+                    </details>
+                    
+                    <details style="margin-top: 10px;">
+                        <summary style="color: #f72585;"><i class="far fa-times-circle"></i> View Response Example (Error)</summary>
+                        <pre style="color: #ffa8be; overflow-x: auto; background: rgba(0,0,0,0.5); padding: 15px; border-radius: 8px; margin-top: 12px; font-size: 0.85rem; line-height: 1.5; border: 1px dashed rgba(247,37,133,0.3); font-family: 'JetBrains Mono', monospace;">
+{
+  "Author": "Mueid Mursalin Rifat",
+  "Status": false,
+  "success": false,
+  "error": "Invalid API key supplied",
+  "contact_developer": "If showing any problem contact dev: https://www.facebook.com/mueid.mursalin.rifat1",
+  "if showing any problem contract dev": "https://www.facebook.com/mueid.mursalin.rifat1"
+}</pre>
+                    </details>
+                </div>
+
+                <!-- Health Endpoint -->
+                <div class="api-endpoint" style="margin-bottom: 30px;">
+                    <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;">
+                        <div>
+                            <span class="api-method" style="background: linear-gradient(135deg, #9d4edd, #7b2cbf);">GET</span>
+                            <strong style="color: #9d4edd; font-size: 1.25rem; font-family: 'Space Grotesk', sans-serif;">/health</strong>
+                        </div>
+                        <code style="background: rgba(0,0,0,0.3); padding: 6px 12px; border-radius: 6px; font-size: 0.85rem; color: #dcb3ff; border: 1px solid rgba(157,78,221,0.2);">/health</code>
+                    </div>
+                    
+                    <p style="color: #fff; margin-top: 15px; line-height: 1.6;">
+                        Check current system online status, daemon versions, and retrieve a comprehensive list of all supported service portals.
+                    </p>
+
+                    <details>
+                        <summary><i class="far fa-check-circle"></i> View Response Example (Success - 200 OK)</summary>
+                        <pre style="color: #a2e8dd; overflow-x: auto; background: rgba(0,0,0,0.5); padding: 15px; border-radius: 8px; margin-top: 12px; font-size: 0.85rem; line-height: 1.5; border: 1px dashed rgba(157,78,221,0.3); font-family: 'JetBrains Mono', monospace;">
+{
+  "status": "healthy",
+  "service": "SHADOWX-DOWNLOADER",
+  "timestamp": "2026-07-14T04:46:19.123Z",
+  "version": "3.2.0",
+  "supported_platforms": ["youtube", "tiktok", "instagram", "facebook", "twitter", "reddit", "vimeo", ...],
+  "total_platforms": 30
+}</pre>
+                    </details>
+                </div>
+
+                <!-- Status Endpoint -->
+                <div class="api-endpoint" style="margin-bottom: 30px;">
+                    <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;">
+                        <div>
+                            <span class="api-method" style="background: linear-gradient(135deg, #ff9e00, #ff6b00);">GET</span>
+                            <strong style="color: #ff9e00; font-size: 1.25rem; font-family: 'Space Grotesk', sans-serif;">/status</strong>
+                        </div>
+                        <code style="background: rgba(0,0,0,0.3); padding: 6px 12px; border-radius: 6px; font-size: 0.85rem; color: #ffdfa0; border: 1px solid rgba(255,158,0,0.2);">/status</code>
+                    </div>
+                    
+                    <p style="color: #fff; margin-top: 15px; line-height: 1.6;">
+                        Check operational download analytics, cache directory states, server timestamp and download counts.
+                    </p>
+
+                    <details>
+                        <summary><i class="far fa-check-circle"></i> View Response Example (Success - 200 OK)</summary>
+                        <pre style="color: #a2e8dd; overflow-x: auto; background: rgba(0,0,0,0.5); padding: 15px; border-radius: 8px; margin-top: 12px; font-size: 0.85rem; line-height: 1.5; border: 1px dashed rgba(255,158,0,0.3); font-family: 'JetBrains Mono', monospace;">
+{
+  "status": "running",
+  "timestamp": "2026-07-14T04:46:19.456Z",
+  "statistics": {
+    "total_downloads": 42,
+    "successful_downloads": 40,
+    "failed_downloads": 2
+  }
+}</pre>
+                    </details>
+                </div>
+                
+                <!-- Programming Integration Guide -->
+                <h3 style="color: #4cc9f0; margin: 40px 0 15px 0; font-family: 'Space Grotesk', sans-serif;">
+                    <i class="fas fa-book"></i> Code Integration Guide
+                </h3>
+                <p style="color: #a0e7ff; margin-bottom: 20px; line-height: 1.6;">
+                    Easily integrate SHADOWX-DOWNLOADER services directly into your web, mobile, or backend applications. Below are implementation guides for both <strong>Node.js</strong> and <strong>Python</strong>:
+                </p>
+                
+                <div style="margin-bottom: 25px;">
+                    <h4 style="color: #ffa0f7; margin-bottom: 10px; font-family: 'Space Grotesk', sans-serif;"><i class="fab fa-node-js"></i> Node.js (JavaScript / Fetch)</h4>
+                    <div class="example-urls" style="margin-bottom: 20px;">
+                        <pre style="color: #a0e7ff; overflow-x: auto; background: rgba(0,0,0,0.5); padding: 18px; border-radius: 12px; font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; line-height: 1.6; border: 1px solid rgba(100,100,255,0.25);">
+<span style="color: #7a9eff;">// 1. Define the parameters</span>
+const targetUrl = <span style="color: #ffa0f7;">"https://www.youtube.com/watch?v=dQw4w9WgXcQ"</span>;
+const apiKey = <span style="color: #ffa0f7;">"shadowx"</span>;
+const endpoint = <span style="color: #ffa0f7;">`https://shadowx-downloader.vercel.app/dl?url=${encodeURIComponent(targetUrl)}&key=${apiKey}`</span>;
+
+<span style="color: #7a9eff;">// 2. Fetch direct download link from API</span>
+fetch(endpoint)
+  .then(<span style="color: #4cc9f0;">res</span> => res.json())
+  .then(<span style="color: #4cc9f0;">data</span> => {
+    if (data.success) {
+      console.log(<span style="color: #a2e8dd;">"Video Title:"</span>, data.title);
+      console.log(<span style="color: #a2e8dd;">"Uploader:"</span>, data.uploader);
+      console.log(<span style="color: #a2e8dd;">"Download Link:"</span>, data["Download url"]);
+    } else {
+      console.error(<span style="color: #f72585;">"API Error:"</span>, data.error);
+    }
+  })
+  .catch(<span style="color: #f72585;">err</span> => console.error(<span style="color: #f72585;">"Network Error:"</span>, err));</pre>
+                    </div>
+                </div>
+
+                <div style="margin-bottom: 30px;">
+                    <h4 style="color: #ffa0f7; margin-bottom: 10px; font-family: 'Space Grotesk', sans-serif;"><i class="fab fa-python"></i> Python (Requests)</h4>
+                    <div class="example-urls" style="margin-bottom: 20px;">
+                        <pre style="color: #a0e7ff; overflow-x: auto; background: rgba(0,0,0,0.5); padding: 18px; border-radius: 12px; font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; line-height: 1.6; border: 1px solid rgba(100,100,255,0.25);">
+<span style="color: #7a9eff;">import</span> requests
+<span style="color: #7a9eff;">import</span> urllib.parse
+
+<span style="color: #7a9eff;"># 1. Define the parameters</span>
+target_url = <span style="color: #ffa0f7;">"https://www.youtube.com/watch?v=dQw4w9WgXcQ"</span>
+api_key = <span style="color: #ffa0f7;">"shadowx"</span>
+encoded_url = urllib.parse.quote(target_url)
+endpoint = <span style="color: #ffa0f7;">f"https://shadowx-downloader.vercel.app/dl?url={encoded_url}&key={api_key}"</span>
+
+<span style="color: #7a9eff;"># 2. Fetch direct download link from API</span>
+<span style="color: #7a9eff;">try</span>:
+    response = requests.get(endpoint)
+    data = response.json()
+    <span style="color: #7a9eff;">if</span> data.get(<span style="color: #ffa0f7;">"success"</span>):
+        print(<span style="color: #a2e8dd;">"Video Title:"</span>, data.get(<span style="color: #ffa0f7;">"title"</span>))
+        print(<span style="color: #a2e8dd;">"Uploader:"</span>, data.get(<span style="color: #ffa0f7;">"uploader"</span>))
+        print(<span style="color: #a2e8dd;">"Download Link:"</span>, data.get(<span style="color: #ffa0f7;">"Download url"</span>))
+    <span style="color: #7a9eff;">else</span>:
+        print(<span style="color: #f72585;">"API Error:"</span>, data.get(<span style="color: #ffa0f7;">"error"</span>))
+<span style="color: #7a9eff;">except</span> Exception <span style="color: #7a9eff;">as</span> e:
+    print(<span style="color: #f72585;">"Network Error:"</span>, e)</pre>
+                    </div>
+                </div>
+                
+                <h3 style="color: #4cc9f0; margin: 30px 0 15px 0;">
+                    <i class="fas fa-terminal"></i> Example cURL Commands
+                </h3>
+                <p style="color: #a0e7ff; margin-bottom: 15px; line-height: 1.6;">
+                    Test endpoints quickly inside your console using these pre-configured cURL statements:
+                </p>
+                
+                <div class="example-urls">
+                    <pre style="color: #a0e7ff; overflow-x: auto; background: rgba(0,0,0,0.3); padding: 15px; border-radius: 8px; font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; line-height: 1.5;">
+# Download a video (best quality)
+curl "<span style="color: #ffa0f7;">https://shadowx-downloader.vercel.app/dl?url=https://youtube.com/watch?v=dQw4w9WgXcQ&key=shadowx</span>"
+
+# Retrieve video information / metadata
+curl "<span style="color: #ffa0f7;">https://shadowx-downloader.vercel.app/dl?videoinfo=https://youtube.com/watch?v=dQw4w9WgXcQ</span>"
+
+# Verify health status of the service
+curl "<span style="color: #ffa0f7;">https://shadowx-downloader.vercel.app/health</span>"
+
+# Inspect downloads volume and system reports
+curl "<span style="color: #ffa0f7;">https://shadowx-downloader.vercel.app/status</span>"</pre>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Examples Tab -->
+        <div class="tab-content" id="examples-tab">
+            <div class="api-section">
+                <h2 style="color: #4cc9f0; margin-bottom: 25px;">
+                    <i class="fas fa-list"></i> URL Examples (30+ Platforms)
+                </h2>
+                
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px;">
+                    <div>
+                        <h3 style="color: #a0e7ff; margin: 20px 0 10px 0;">
+                            <i class="fab fa-youtube"></i> YouTube
+                        </h3>
+                        <div class="example-urls">
+                            • https://www.youtube.com/watch?v=dQw4w9WgXcQ<br>
+                            • https://youtu.be/dQw4w9WgXcQ<br>
+                            • https://youtube.com/shorts/VIDEO_ID
+                        </div>
+                        
+                        <h3 style="color: #a0e7ff; margin: 20px 0 10px 0;">
+                            <i class="fab fa-tiktok"></i> TikTok
+                        </h3>
+                        <div class="example-urls">
+                            • https://www.tiktok.com/@user/video/123456789<br>
+                            • https://vm.tiktok.com/ABCDEF/
+                        </div>
+                        
+                        <h3 style="color: #a0e7ff; margin: 20px 0 10px 0;">
+                            <i class="fab fa-instagram"></i> Instagram
+                        </h3>
+                        <div class="example-urls">
+                            • https://www.instagram.com/p/ABC123/<br>
+                            • https://www.instagram.com/reel/ABC123/
+                        </div>
+                        
+                        <h3 style="color: #a0e7ff; margin: 20px 0 10px 0;">
+                            <i class="fab fa-facebook"></i> Facebook
+                        </h3>
+                        <div class="example-urls">
+                            • https://www.facebook.com/watch/?v=123456789<br>
+                            • https://fb.watch/ABCDEF/
+                        </div>
+                        
+                        <h3 style="color: #a0e7ff; margin: 20px 0 10px 0;">
+                            <i class="fab fa-twitter"></i> Twitter/X
+                        </h3>
+                        <div class="example-urls">
+                            • https://twitter.com/user/status/123456789<br>
+                            • https://x.com/user/status/123456789
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <h3 style="color: #a0e7ff; margin: 20px 0 10px 0;">
+                            <i class="fab fa-reddit"></i> Reddit
+                        </h3>
+                        <div class="example-urls">
+                            • https://www.reddit.com/r/subreddit/comments/abc123/<br>
+                            • https://v.redd.it/video_id
+                        </div>
+                        
+                        <h3 style="color: #a0e7ff; margin: 20px 0 10px 0;">
+                            <i class="fab fa-pinterest"></i> Pinterest
+                        </h3>
+                        <div class="example-urls">
+                            • https://www.pinterest.com/pin/123456789<br>
+                            • https://pin.it/ABCDEF
+                        </div>
+                        
+                        <h3 style="color: #a0e7ff; margin: 20px 0 10px 0;">
+                            <i class="fab fa-twitch"></i> Twitch
+                        </h3>
+                        <div class="example-urls">
+                            • https://www.twitch.tv/videos/123456789<br>
+                            • https://clips.twitch.tv/ClipName
+                        </div>
+                        
+                        <h3 style="color: #a0e7ff; margin: 20px 0 10px 0;">
+                            <i class="fab fa-linkedin"></i> LinkedIn
+                        </h3>
+                        <div class="example-urls">
+                            • https://www.linkedin.com/feed/update/urn:li:activity:123456789/
+                        </div>
+                        
+                        <h3 style="color: #a0e7ff; margin: 20px 0 10px 0;">
+                            <i class="fas fa-link"></i> Other Platforms
+                        </h3>
+                        <div class="example-urls">
+                            • <b>Rumble:</b> https://rumble.com/video-id<br>
+                            • <b>BitChute:</b> https://www.bitchute.com/video/video-id/<br>
+                            • <b>Odysee:</b> https://odysee.com/@channel/video<br>
+                            • <b>Kick:</b> https://kick.com/video/video-id<br>
+                            • <b>Telegram:</b> https://t.me/channel/video-id
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>© SHADOWX-DOWNLOADER v3.0 - 30+ Platforms Supported</p>
+            <p class="developer-footer">
+                <i class="fas fa-heart"></i> Made with love by <a href="https://www.facebook.com/mueid.mursalin.rifat1" target="_blank" style="color: inherit; text-decoration: underline;">Mueid Mursalin Rifat🖤</a>
+            </p>
+        </footer>
+    </div>
+
+    <script>
+        // Create galaxy background with stars and comets
+        function createGalaxy() {
+            const galaxyBg = document.getElementById('galaxyBg');
+            const stars = galaxyBg.querySelector('.stars');
+            
+            // Create stars - reduced to 50 for smooth hardware-accelerated performance
+            for (let i = 0; i < 50; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.style.width = star.style.height = Math.random() * 2 + 1 + 'px';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                const duration = Math.random() * 3 + 2 + 's';
+                star.style.animationDuration = duration;
+                star.style.setProperty('--duration', duration);
+                star.style.opacity = Math.random() * 0.5 + 0.3;
+                stars.appendChild(star);
+            }
+            
+            // Create comets periodically
+            setInterval(() => {
+                const comet = document.createElement('div');
+                comet.className = 'comet';
+                comet.style.left = Math.random() * 100 + '%';
+                comet.style.top = Math.random() * 100 + '%';
+                galaxyBg.appendChild(comet);
+                
+                setTimeout(() => {
+                    if (comet.parentNode) {
+                        comet.parentNode.removeChild(comet);
+                    }
+                }, 12000);
+            }, 8000);
+        }
+        
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            createGalaxy();
+            
+            const videoUrlInput = document.getElementById('videoUrl');
+            const clearInputBtn = document.getElementById('clearInputBtn');
+            const pasteBtn = document.getElementById('pasteBtn');
+            
+            function toggleClearBtn() {
+                if (videoUrlInput && videoUrlInput.value.length > 0) {
+                    if (clearInputBtn) clearInputBtn.style.display = 'block';
+                    if (pasteBtn) pasteBtn.style.display = 'none';
+                    if (videoUrlInput) videoUrlInput.style.paddingRight = '50px';
+                } else {
+                    if (clearInputBtn) clearInputBtn.style.display = 'none';
+                    if (pasteBtn) pasteBtn.style.display = 'flex';
+                    if (videoUrlInput) videoUrlInput.style.paddingRight = '120px';
+                }
+            }
+            
+            if (videoUrlInput && clearInputBtn) {
+                videoUrlInput.addEventListener('input', toggleClearBtn);
+                clearInputBtn.addEventListener('click', function() {
+                    videoUrlInput.value = '';
+                    toggleClearBtn();
+                    videoUrlInput.focus();
+                });
+                // Initial check in case browser auto-fills
+                toggleClearBtn();
+            }
+            
+            // Safe Tab switching
+            document.querySelectorAll('.tab').forEach(tab => {
+                tab.addEventListener('click', function() {
+                    const tabId = this.getAttribute('data-tab');
+                    if (!tabId) return;
+                    
+                    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+                    document.querySelectorAll('.tab-content').forEach(tc => tc.classList.remove('active'));
+                    
+                    this.classList.add('active');
+                    const targetTab = document.getElementById(tabId + '-tab');
+                    if (targetTab) {
+                        targetTab.classList.add('active');
+                    }
+                });
+            });
+
+            // Clipboard Paste button handler
+            if (pasteBtn && videoUrlInput) {
+                pasteBtn.addEventListener('click', async function() {
+                    try {
+                        const text = await navigator.clipboard.readText();
+                        if (text) {
+                            videoUrlInput.value = text;
+                            toggleClearBtn();
+                            showAlert('URL pasted from clipboard!', 'success');
+                        } else {
+                            showAlert('Clipboard is empty or contains no text', 'info');
+                        }
+                    } catch (err) {
+                        showAlert('Unable to read clipboard. Please paste manually using Ctrl+V or long-press on mobile.', 'info');
+                    }
+                });
+            }
+
+            // Automatic device layout detection (Android View vs Desktop View)
+            const body = document.body;
+            
+            // Helper to update clock in status bar
+            function updateAndroidClock() {
+                const now = new Date();
+                let hours = now.getHours();
+                let minutes = now.getMinutes();
+                hours = hours < 10 ? '0' + hours : hours;
+                minutes = minutes < 10 ? '0' + minutes : minutes;
+                const clockEl = document.getElementById('androidTime');
+                if (clockEl) {
+                    clockEl.textContent = hours + ':' + minutes;
+                }
+            }
+            
+            setInterval(updateAndroidClock, 10000);
+            updateAndroidClock();
+            
+            function setDeviceMode(mode) {
+                if (mode === 'android') {
+                    body.classList.add('device-android-mode');
+                } else {
+                    body.classList.remove('device-android-mode');
+                }
+            }
+            
+            // Auto detect initial mode
+            const isAndroidUser = /Android/i.test(navigator.userAgent);
+            const isMobileUser = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+            
+            if (isAndroidUser || isMobileUser) {
+                setDeviceMode('android');
+            } else {
+                setDeviceMode('desktop');
+            }
+            
+            // Platform tag click
+            document.querySelectorAll('.platform-tag').forEach(tag => {
+                tag.addEventListener('click', function() {
+                    const url = this.getAttribute('data-url');
+                    document.getElementById('videoUrl').value = url;
+                    toggleClearBtn();
+                    showAlert('Example URL added! Try "Get Video Info"', 'success');
+                });
+            });
+            
+            // Quality state management
+            let currentVideoQualities = [];
+            let selectedQualityId = 'best';
+            let selectedIsAudio = false;
+            let selectedQualitySize = '';
+            let selectedQualityLabel = 'Best Quality';
+            let progressPollInterval = null;
+
+            function updateDownloadButtonLabel() {
+                const downloadBtnText = document.getElementById('downloadBtnText');
+                const badge = document.getElementById('selectedQualityBadge');
+                
+                if (downloadBtnText) {
+                    if (selectedQualitySize && selectedQualitySize !== 'Unknown size') {
+                        downloadBtnText.innerHTML = `Download Now <span style="font-weight: 500; opacity: 0.9; font-size: 0.92em;">(${selectedQualityLabel} • ${selectedQualitySize})</span>`;
+                    } else {
+                        downloadBtnText.innerHTML = `Download Now <span style="font-weight: 500; opacity: 0.9; font-size: 0.92em;">(${selectedQualityLabel})</span>`;
+                    }
+                }
+                if (badge) {
+                    if (selectedQualitySize && selectedQualitySize !== 'Unknown size') {
+                        badge.innerHTML = `<i class="fas fa-check-circle" style="color: #4cc9f0;"></i> ${selectedQualityLabel} <span style="color: #fff; margin-left: 4px; font-weight: 700;">(${selectedQualitySize})</span>`;
+                    } else {
+                        badge.innerHTML = `<i class="fas fa-check-circle" style="color: #4cc9f0;"></i> ${selectedQualityLabel}`;
+                    }
+                }
+            }
+
+            function renderQualitySelection(qualities) {
+                const qualityGrid = document.getElementById('qualityGrid');
+                const qualitySelect = document.getElementById('quality');
+                const formatSelect = document.getElementById('format');
+                const qualitySection = document.getElementById('qualitySectionWrapper');
+                
+                if (!qualityGrid) return;
+                qualityGrid.innerHTML = '';
+                
+                if (!qualities || qualities.length === 0) {
+                    currentVideoQualities = [
+                        { id: 'best', label: 'Best Quality', resolution: 'Best', size: 'Best available', type: 'video' },
+                        { id: 'audio', label: 'Audio Only (MP3/M4A)', resolution: 'Audio', size: 'Standard', type: 'audio' }
+                    ];
+                } else {
+                    currentVideoQualities = qualities;
+                }
+                
+                if (qualitySection) {
+                    qualitySection.style.display = 'block';
+                }
+
+                // Also update top quality dropdown options with detected sizes
+                if (qualitySelect) {
+                    qualitySelect.innerHTML = '';
+                    currentVideoQualities.forEach(q => {
+                        const opt = document.createElement('option');
+                        opt.value = q.id;
+                        opt.textContent = `${q.label} [${q.size}]`;
+                        qualitySelect.appendChild(opt);
+                    });
+                }
+
+                // Default selection is the first item (best quality)
+                selectedQualityId = currentVideoQualities[0].id;
+                selectedIsAudio = currentVideoQualities[0].type === 'audio';
+                selectedQualityLabel = currentVideoQualities[0].label;
+                selectedQualitySize = currentVideoQualities[0].size;
+                
+                updateDownloadButtonLabel();
+
+                currentVideoQualities.forEach((q, index) => {
+                    const card = document.createElement('div');
+                    card.className = `quality-card ${index === 0 ? 'selected' : ''}`;
+                    card.setAttribute('data-id', q.id);
+                    card.setAttribute('data-type', q.type);
+                    card.setAttribute('data-size', q.size);
+                    card.setAttribute('data-label', q.label);
+                    
+                    const isAudio = q.type === 'audio';
+                    let iconClass = 'fas fa-video';
+                    let iconColor = '#4cc9f0';
+                    let typeSub = 'MP4 Video';
+                    
+                    if (isAudio) {
+                        iconClass = 'fas fa-music';
+                        iconColor = '#f72585';
+                        typeSub = 'Audio Stream';
+                    } else if (q.id === '2160' || q.id === '1440' || q.id === '1080') {
+                        iconClass = 'fas fa-film';
+                        iconColor = '#4cc9f0';
+                        typeSub = 'Full HD / MP4';
+                    } else if (q.id === '720') {
+                        iconClass = 'fas fa-tv';
+                        iconColor = '#4361ee';
+                        typeSub = 'HD / MP4';
+                    } else {
+                        iconClass = 'fas fa-mobile-alt';
+                        iconColor = '#7209b7';
+                        typeSub = 'SD / MP4';
+                    }
+
+                    card.innerHTML = `
+                        <div class="quality-card-left">
+                            <div class="quality-radio"></div>
+                            <div style="font-size: 1.15rem; color: ${iconColor}; display: flex; align-items: center; justify-content: center; width: 26px;">
+                                <i class="${iconClass}"></i>
+                            </div>
+                            <div class="quality-details">
+                                <div class="quality-label">${q.label}</div>
+                                <div class="quality-sublabel">${typeSub}</div>
+                            </div>
+                        </div>
+                        <div class="quality-size-badge">
+                            <i class="fas fa-file-download" style="font-size: 0.75rem; opacity: 0.85; margin-right: 4px;"></i>${q.size}
+                        </div>
+                    `;
+
+                    card.addEventListener('click', function() {
+                        document.querySelectorAll('.quality-card').forEach(c => c.classList.remove('selected'));
+                        card.classList.add('selected');
+
+                        selectedQualityId = q.id;
+                        selectedIsAudio = (q.type === 'audio');
+                        selectedQualityLabel = q.label;
+                        selectedQualitySize = q.size;
+
+                        // Sync top dropdowns
+                        if (qualitySelect) qualitySelect.value = q.id;
+                        if (formatSelect) formatSelect.value = selectedIsAudio ? 'audio' : 'video';
+
+                        updateDownloadButtonLabel();
+                    });
+
+                    qualityGrid.appendChild(card);
+                });
+            }
+
+            // Sync when top dropdowns change
+            const topQualitySelect = document.getElementById('quality');
+            const topFormatSelect = document.getElementById('format');
+            if (topQualitySelect) {
+                topQualitySelect.addEventListener('change', function() {
+                    const match = currentVideoQualities.find(q => q.id === this.value);
+                    if (match) {
+                        selectedQualityId = match.id;
+                        selectedIsAudio = (match.type === 'audio');
+                        selectedQualityLabel = match.label;
+                        selectedQualitySize = match.size;
+                        document.querySelectorAll('.quality-card').forEach(c => {
+                            if (c.getAttribute('data-id') === match.id) {
+                                c.classList.add('selected');
+                            } else {
+                                c.classList.remove('selected');
+                            }
+                        });
+                        updateDownloadButtonLabel();
+                    }
+                });
+            }
+            if (topFormatSelect) {
+                topFormatSelect.addEventListener('change', function() {
+                    if (this.value === 'audio') {
+                        const audioMatch = currentVideoQualities.find(q => q.type === 'audio');
+                        if (audioMatch) {
+                            selectedQualityId = audioMatch.id;
+                            selectedIsAudio = true;
+                            selectedQualityLabel = audioMatch.label;
+                            selectedQualitySize = audioMatch.size;
+                            document.querySelectorAll('.quality-card').forEach(c => {
+                                if (c.getAttribute('data-type') === 'audio') {
+                                    c.classList.add('selected');
+                                } else {
+                                    c.classList.remove('selected');
+                                }
+                            });
+                            updateDownloadButtonLabel();
+                        }
+                    }
+                });
+            }
+
+            // Get video info
+            document.getElementById('getInfoBtn').addEventListener('click', async function() {
+                const url = document.getElementById('videoUrl').value.trim();
+                
+                if (!url) {
+                    showAlert('Please enter a video URL', 'error');
+                    return;
+                }
+                
+                // Hide result box and previous loader
+                document.getElementById('resultBox').classList.remove('show');
+                const progressBox = document.getElementById('downloadProgressBox');
+                if (progressBox) progressBox.style.display = 'none';
+                document.getElementById('downloadLoading').style.display = 'none';
+                
+                showLoading(true);
+                
+                try {
+                    const response = await fetch('/get_info', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ url: url })
+                    });
+                    
+                    const data = await response.json();
+                    showLoading(false);
+                    
+                    if (data.success) {
+                        displayVideoInfo(data.info);
+                        renderQualitySelection(data.info.qualities);
+                        showAlert('Video info and qualities loaded successfully!', 'success');
+                    } else {
+                        showAlert('Error: ' + data.error, 'error');
+                    }
+                } catch (error) {
+                    showLoading(false);
+                    showAlert('Network error: ' + error, 'error');
+                }
+            });
+            
+            // Download video with quality selection & progress
+            document.getElementById('downloadBtn').addEventListener('click', async function() {
+                const url = document.getElementById('videoUrl').value.trim();
+                const quality = selectedQualityId || document.getElementById('quality').value || 'best';
+                const isAudio = selectedIsAudio || (document.getElementById('format').value === 'audio');
+                
+                if (!url) {
+                    showAlert('Please enter a video URL', 'error');
+                    return;
+                }
+                
+                const downloadBtn = document.getElementById('downloadBtn');
+                const downloadBtnText = document.getElementById('downloadBtnText');
+                const progressBox = document.getElementById('downloadProgressBox');
+                const progressBar = document.getElementById('progressBar');
+                const progressPercent = document.getElementById('progressPercent');
+                const progressStateText = document.getElementById('progressStateText');
+                const progressSpeedText = document.getElementById('progressSpeedText');
+                const progressEtaText = document.getElementById('progressEtaText');
+                
+                // Unique download ID for progress polling
+                const downloadId = 'dl_' + Date.now() + '_' + Math.random().toString(36).substring(2, 7);
+                
+                // Reset and show progress box
+                if (progressBox) {
+                    progressBox.style.display = 'block';
+                    progressBar.style.width = '0%';
+                    progressPercent.textContent = '0%';
+                    progressStateText.innerHTML = `<i class="fas fa-circle-notch fa-spin"></i> <span>Preparing ${selectedQualityLabel} (${selectedQualitySize || 'Calculating size'})...</span>`;
+                    progressSpeedText.innerHTML = `<i class="fas fa-tachometer-alt"></i> Speed: Starting...`;
+                    progressEtaText.innerHTML = `<i class="fas fa-stopwatch"></i> ETA: --`;
+                }
+                
+                downloadBtn.disabled = true;
+                downloadBtn.style.opacity = '0.75';
+                if (downloadBtnText) {
+                    downloadBtnText.innerHTML = `<i class="fas fa-circle-notch fa-spin"></i> Downloading...`;
+                }
+
+                // Poll download progress
+                if (progressPollInterval) clearInterval(progressPollInterval);
+                progressPollInterval = setInterval(async () => {
+                    try {
+                        const progRes = await fetch(`/download_progress/${downloadId}`);
+                        if (progRes.ok) {
+                            const progData = await progRes.json();
+                            if (progData.percent !== undefined) {
+                                const p = Math.min(100, Math.max(0, progData.percent));
+                                progressBar.style.width = p + '%';
+                                progressPercent.textContent = p.toFixed(0) + '%';
+                                
+                                if (progData.speed && progData.speed !== 'N/A') {
+                                    progressSpeedText.innerHTML = `<i class="fas fa-tachometer-alt"></i> Speed: ${progData.speed}`;
+                                }
+                                if (progData.eta && progData.eta !== 'N/A') {
+                                    progressEtaText.innerHTML = `<i class="fas fa-stopwatch"></i> ETA: ${progData.eta}`;
+                                }
+                                if (progData.status === 'downloading') {
+                                    progressStateText.innerHTML = `<i class="fas fa-cloud-download-alt fa-fade" style="color: #4cc9f0;"></i> <span>Downloading stream (${selectedQualitySize || 'in progress'})...</span>`;
+                                }
+                            }
+                        }
+                    } catch (e) {
+                        // ignore poll errors
+                    }
+                }, 500);
+                
+                try {
+                    const body = {
+                        url: url,
+                        quality: quality,
+                        audio_only: isAudio,
+                        download_id: downloadId
+                    };
+                    
+                    const response = await fetch('/download', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(body)
+                    });
+                    
+                    const data = await response.json();
+                    if (progressPollInterval) clearInterval(progressPollInterval);
+                    
+                    downloadBtn.disabled = false;
+                    downloadBtn.style.opacity = '1';
+                    updateDownloadButtonLabel();
+                    
+                    if (data.success) {
+                        progressBar.style.width = '100%';
+                        progressPercent.textContent = '100%';
+                        progressStateText.innerHTML = `<i class="fas fa-check-circle" style="color: #4cc9f0;"></i> <span>Download Ready!</span>`;
+                        progressSpeedText.innerHTML = `<i class="fas fa-file-check"></i> File: ${data.display_name || data.filename}`;
+                        progressEtaText.innerHTML = `<i class="fas fa-check"></i> Complete`;
+
+                        const sizeMB = data.filesize_mb || (data.filesize_bytes / (1024 * 1024)).toFixed(2);
+                        showAlert(`Download ready! [${data.display_name || 'media'}]` + (sizeMB > 0 ? ` - ${sizeMB} MB` : ` - Unknown size`), 'success');
+                        
+                        const downloadUrl = `/download_file/${encodeURIComponent(data.filename)}?name=${encodeURIComponent(data.display_name || data.filename)}`;
+                        
+                        // Trigger file download
+                        const tempLink = document.createElement('a');
+                        tempLink.href = downloadUrl;
+                        tempLink.download = data.display_name || data.filename;
+                        document.body.appendChild(tempLink);
+                        tempLink.click();
+                        document.body.removeChild(tempLink);
+                    } else {
+                        if (progressBox) progressBox.style.display = 'none';
+                        showAlert('Error: ' + data.error, 'error');
+                        showAlert('If showing any problem contact dev: https://www.facebook.com/mueid.mursalin.rifat1', 'error');
+                    }
+                } catch (error) {
+                    if (progressPollInterval) clearInterval(progressPollInterval);
+                    downloadBtn.disabled = false;
+                    downloadBtn.style.opacity = '1';
+                    updateDownloadButtonLabel();
+                    if (progressBox) progressBox.style.display = 'none';
+                    showAlert('Network error: ' + error, 'error');
+                    showAlert('If showing any problem contact dev: https://www.facebook.com/mueid.mursalin.rifat1', 'error');
+                }
+            });
+
+            // Initial UI cleanup
+            if (resultBox) resultBox.classList.remove('show');
+        });
+        
+        // Helper functions
+        function showAlert(message, type) {
+            const alert = document.getElementById('alert');
+            if (message.includes('https://www.facebook.com')) {
+                alert.innerHTML = `If showing any problem contact dev: <a href="https://www.facebook.com/mueid.mursalin.rifat1" target="_blank" style="color: #ff3366; text-decoration: underline; font-weight: bold;">Mueid Mursalin Rifat</a>`;
+            } else {
+                alert.textContent = message;
+            }
+            alert.className = `alert alert-${type}`;
+            alert.style.display = 'block';
+            
+            setTimeout(() => {
+                alert.style.display = 'none';
+            }, 12000);
+        }
+        
+        function showLoading(show) {
+            document.getElementById('loading').style.display = show ? 'block' : 'none';
+        }
+        
+        function displayVideoInfo(info) {
+            if (!info) return;
+            const videoInfo = document.getElementById('videoInfo');
+            const resultBox = document.getElementById('resultBox');
+            
+            let thumbnailHtml = '';
+            if (info.thumbnail) {
+                thumbnailHtml = `<img src="${info.thumbnail}" class="thumbnail" alt="Thumbnail" referrerpolicy="no-referrer">`;
+            }
+            
+            videoInfo.innerHTML = `
+                ${thumbnailHtml}
+                <div class="info-item">
+                    <span class="info-label"><i class="fas fa-heading"></i> Title:</span> ${info.title}
+                </div>
+                <div class="info-item">
+                    <span class="info-label"><i class="fas fa-globe"></i> Platform:</span> ${info.platform}
+                </div>
+                <div class="info-item">
+                    <span class="info-label"><i class="fas fa-user"></i> Uploader:</span> ${info.uploader}
+                </div>
+                <div class="info-item">
+                    <span class="info-label"><i class="fas fa-clock"></i> Duration:</span> ${info.duration}
+                </div>
+                <div class="info-item">
+                    <span class="info-label"><i class="fas fa-eye"></i> Views:</span> ${info.view_count}
+                </div>
+                ${info.likes ? `<div class="info-item">
+                    <span class="info-label"><i class="fas fa-thumbs-up"></i> Likes:</span> ${info.likes}
+                </div>` : ''}
+            `;
+            
+            resultBox.classList.add('show');
+        }
+    </script>
+</body>
+</html>
